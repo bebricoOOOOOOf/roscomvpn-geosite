@@ -28,6 +28,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: geosite-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build
@@ -75,6 +79,16 @@ jobs:
               ref: `refs/tags/${DAILY_TAG}`,
               sha: context.sha
             })
+
+      - name: Refresh banks, payments and government from ru-direct
+        run: |
+          set -euo pipefail
+          if python3 buildtools/check-ru-direct.py --refresh; then
+            # Сохраняем именно снимок ru-direct до временного обогащения itdog.
+            git add data/category-ru
+          else
+            echo "::warning::ru-direct недоступен или не прошёл проверки. Собираем на последнем сохранённом снимке."
+          fi
 
       # Автонаполнение direct-категории из внешних живых источников.
       # Без этого шага сборка воспроизводит один и тот же файл: geosite.dat
