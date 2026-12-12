@@ -151,7 +151,12 @@
 
 ## 📅 Обновления
 
-GitHub Actions запускает сборку из `master` ежедневно в 03:20 UTC, вручную через **Run workflow** и при изменениях в `master`, которые проходят фильтр путей. Изменения только в `README.md`, `.gitignore`, `LICENSE` или `release/` пропускают сборку. Сборка `master` публикует артефакты в GitHub Releases, ветку `release` и каталог `release/` ветки `master`. Сборка `test` публикует артефакты в ветку `test-release` и каталог `release/` ветки `test`. [Workflow сборки](.github/workflows/build.yml).
+[Workflow сборки](.github/workflows/build.yml) задаёт расписание на 03:20 UTC, ручной запуск через **Run workflow** и запуск при push в `master` или `test`. Изменения только в `README.md`, `.gitignore`, `LICENSE` и `release/**` пропускают сборку по push. Фактический результат проверяйте в [истории запусков](https://github.com/bebricoOOOOOOf/roscomvpn-geosite/actions/workflows/build.yml).
+
+| Исходная ветка | Куда попадает сборка |
+|---|---|
+| `master` | GitHub Releases, ветка `release`, каталог `release/` в `master` |
+| `test` | Ветка `test-release`, каталог `release/` в `test` |
 
 При сборке автораздел `data/category-ru` обновляется из списка `Russia/outside-raw.lst` проекта `itdoginfo/allow-domains`. Ручные записи добавляйте выше блока `# >>> AUTO:`. Если источник недоступен или проверка списка завершается ошибкой, сборка продолжает работу с исходным файлом. [Исходник категории](data/category-ru).
 
