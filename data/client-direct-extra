@@ -1,0 +1,56 @@
+# Общие явные DirectSites нативных профилей Happ и INCY на 18.12.2026.
+# Xray трактует строку без префикса в routing.domain как keyword.
+# Не заменяем её на domain: — это изменило бы тип совпадения.
+# Служебные адреса подключения и различающиеся банковские правила остаются в профилях.
+keyword:2gis.com
+keyword:2gis.io
+keyword:4.ident.me
+keyword:4.tnedi.me
+keyword:alfabank.com
+keyword:avito.st
+keyword:avs.io
+keyword:crpt.ru
+keyword:egais.ru
+keyword:getmark.cc
+keyword:gtimg.cn
+keyword:gtimg.com
+keyword:gtimg.com.cn
+keyword:idqqimg.com
+keyword:imgsmail.ru
+keyword:kinopoisk.vip
+keyword:mironline.ru
+keyword:mradx.net
+keyword:my.com
+keyword:myapp.com
+keyword:mycdn.me
+keyword:myqcloud.com
+keyword:nspk.ru
+keyword:oneme.ru
+keyword:ozon.com
+keyword:ozonusercontent.com
+keyword:qcloudcdn.com
+keyword:qlogo.cn
+keyword:qpic.cn
+keyword:qq.com
+keyword:s7.ru
+keyword:s7airlines.com
+keyword:s7cdn.online
+keyword:sberbank.com
+keyword:servicewechat.com
+keyword:tinkoff.com
+keyword:turbopages.org
+keyword:userapi.com
+keyword:vk-cdn.net
+keyword:vkuseraudio.net
+keyword:vkuserlive.net
+keyword:vkuservideo.net
+keyword:wbbasket.ru
+keyword:wbstatic.net
+keyword:wechat.com
+keyword:wechatpay.cn
+keyword:weixin.com
+keyword:weixinsxy.com
+keyword:yandex.com
+keyword:yandex.net
+keyword:yandexcloud.net
+keyword:yastatic.net
