@@ -32,6 +32,33 @@ domain:sber.world
 domain:sber.ws
 domain:sbercoin.com
 
+# Сбер: экосистема по разбору APK СберБанк Онлайн 17.16.0.
+# Покрывает видеозвонки (vc-ift-balancer.sberdevices.ru, vc-st-backend.sberdevices.ru)
+# и сервисы экосистемы; domain:sberdevices.ru также направляет в direct
+# metrics.prom.third-party-app.sberdevices.ru — осознанно принято при выборе
+# минимального набора.
+domain:sberdevices.ru
+domain:sbercloud.ru
+domain:sberhealth.ru
+domain:sbermobile.ru
+
+# Сбер: сервисы экосистемы, проверено 29.12.2026 (DNS A, TLS/SNI, HTTP).
+# sbertroika.ru — «СберТройка» (200); api/auth на SberCloud WAF, www на том же хосте.
+domain:sbertroika.ru
+# mysbertips.ru — зона делегирована на ns*.sberbank.ru; pay. и rest. отвечают 200
+# («СберЧаевые», «СберРест»), bare-зона A-записи не имеет.
+domain:mysbertips.ru
+# sber-solutions.ru — «СберРешения» (200), sberdisk.ru — «СберДиск» (200),
+# sberpravo.ru — «Онлайн-платформа СберПраво» (403 антибот), sberuniversity.ru —
+# СберУниверситет (учредитель ПАО Сбербанк), sberuslugi.ru — «СберУслуги» (301),
+# sblogistica.ru — «СберЛогистика» (403 ServicePipe, wildcard-сертификат).
+domain:sber-solutions.ru
+domain:sberdisk.ru
+domain:sberpravo.ru
+domain:sberuniversity.ru
+domain:sberuslugi.ru
+domain:sblogistica.ru
+
 # Т-Банк: базовые зоны приложения (APK 8.9.1, 306 prod-хостов;
 # failover .ru -> .su в reliability_requestsfallback_fallback_config_prod.json).
 # Это конкретные домены третьего уровня, а не корневые зоны .ru/.su.
