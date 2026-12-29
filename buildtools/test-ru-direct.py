@@ -24,13 +24,13 @@ class RefreshTests(unittest.TestCase):
         self.target.write_text(self.initial)
         (self.data / "category-ads").write_text("domain:ads.example\n")
 
-    def refresh(self, groups):
+    def refresh(self, groups, *args):
         with (
             patch.object(importer, "DATA", self.data),
             patch.object(importer, "CONFLICT_CATEGORIES", ("category-ads",)),
             patch.object(importer.subprocess, "check_output", return_value="b" * 40 + "\tHEAD\n"),
             patch.object(importer, "load_source", return_value=groups) as load,
-            patch("sys.argv", ["check-ru-direct.py", "--refresh"]),
+            patch("sys.argv", ["check-ru-direct.py", "--refresh", *args]),
             contextlib.redirect_stdout(io.StringIO()),
         ):
             importer.main()
@@ -57,6 +57,15 @@ class RefreshTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "25"):
             self.refresh({"banks": [f"new{i}.example" for i in range(25)]})
         self.assertEqual(self.target.read_text(), self.initial)
+
+    def test_large_change_accepted_with_explicit_flag(self):
+        groups = {"banks": [f"new{i}.example" for i in range(25)], "payments": [], "government": []}
+        self.refresh(groups, "--accept-large")
+        _, revision, hosts, suffix = importer.current_snapshot(self.target.read_text())
+        self.assertEqual(revision, "b" * 40)
+        self.assertEqual(hosts, set(groups["banks"]))
+        self.assertTrue(self.target.read_text().startswith("domain:manual.example\n"))
+        self.assertIn("domain:itdog.example", suffix)
 
 
 if __name__ == "__main__":

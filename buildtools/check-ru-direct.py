@@ -10,6 +10,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 REPO = "https://github.com/kyoresuas/ru-direct.git"
 SOURCE = "https://raw.githubusercontent.com/kyoresuas/ru-direct"
 MARKER = "# ru-direct "
+MAX_CHANGES = 25
 GROUPS = {"banks": "Банки", "payments": "Платежи", "government": "Государственные сервисы"}
 HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z][a-z0-9-]{1,62}")
 EXCLUDED = {
@@ -94,6 +95,11 @@ def check_conflicts(hosts):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Обновить рабочий снимок из актуального HEAD")
+    parser.add_argument(
+        "--accept-large",
+        action="store_true",
+        help=f"Принять обновление с более чем {MAX_CHANGES} изменениями после ручной сверки diff",
+    )
     args = parser.parse_args()
     target = DATA / "category-ru"
     prefix, old_revision, old_hosts, suffix = current_snapshot(target.read_text())
@@ -114,8 +120,11 @@ def main():
         if added or removed:
             raise ValueError(f"Пропуски: {sorted(added)}. Лишнее: {sorted(removed)}")
         return
-    if len(added) + len(removed) > 25:
-        raise ValueError("Больше 25 изменений доменов за одну сборку, требуется сверка")
+    if len(added) + len(removed) > MAX_CHANGES and not args.accept_large:
+        raise ValueError(
+            f"Больше {MAX_CHANGES} изменений доменов за одну сборку, требуется сверка "
+            "(после проверки diff запустите с --accept-large)"
+        )
     if revision == old_revision and not added and not removed:
         return
     section = [
